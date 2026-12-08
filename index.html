@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RASHILUX — Celestial Astrology & 12 Zodiacs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #05060c;
+      --bg-card: rgba(16, 19, 36, 0.8);
+      --gold: #d4af37;
+      --gold-light: #f7e7b4;
+      --gold-glow: rgba(212, 175, 55, 0.35);
+      --text-main: #f5f5fa;
+      --text-muted: #9ca3af;
+      --border-glass: rgba(212, 175, 55, 0.28);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #121735 0%, #05060c 60%);
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .nebula-bg {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.22;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .nebula-1 { top: -150px; left: -100px; background: #4f46e5; }
+    .nebula-2 { bottom: 10%; right: -120px; background: #d4af37; }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 0.95rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 6, 12, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-glass);
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--gold);
+      color: #05060c;
+      font-weight: 700;
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7.5rem 5% 4rem;
+      overflow: hidden;
+    }
+
+    .cosmic-ring {
+      position: absolute;
+      width: min(640px, 90vw);
+      height: min(640px, 90vw);
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+      border-radius: 50%;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .cosmic-ring-inner {
+      width: 74%;
+      height: 74%;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .subtitle {
+      letter-spacing: 0.38em;
+      font-size: 0.82rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.2rem, 8.5vw, 6.8rem);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold-light) 45%, var(--gold) 75%, #9a7316 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.25));
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      margin: 0 auto 2rem;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    .finder-box {
+      background: rgba(16, 19, 36, 0.85);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(12px);
+      padding: 1.2rem 1.5rem;
+      border-radius: 20px;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .finder-label {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .finder-controls {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .finder-controls select {
+      background: #0b0e1d;
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .finder-btn {
+      background: var(--gold);
+      color: #05060c;
+      border: none;
+      padding: 0.65rem 1.3rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .finder-btn:hover {
+      background: var(--gold-light);
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 0.95rem 2.3rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      border-radius: 999px;
+      letter-spacing: 0.12em;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--gold);
+      color: #05060c;
+      box-shadow: 0 0 25px var(--gold-glow);
+    }
+
+    .zodiac-container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 5rem 5% 6rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header p { color: var(--text-muted); }
+
+    .search-wrap {
+      max-width: 440px;
+      margin: 1.5rem auto 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(16, 19, 36, 0.9);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      perspective: 1000px;
+    }
+
+    .zodiac-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .card-image-box {
+      position: relative;
+      height: 250px;
+      background: #1d2939;
+      overflow: hidden;
+    }
+
+    .card-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .zodiac-card:hover .card-image-box img { transform: scale(1.08); }
+
+    .card-symbol {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(5, 6, 12, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .element-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+    .el-Api { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .el-Tanah { background: rgba(34, 197, 94, 0.22); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5); }
+    .el-Udara { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.5); }
+    .el-Air { background: rgba(129, 140, 248, 0.25); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.5); }
+
+    .card-content { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+    .card-date {
+      font-size: 0.76rem;
+      color: var(--gold);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      margin: 0.25rem 0;
+      color: #fff;
+    }
+
+    .card-element {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-funfact-mini {
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      background: rgba(212, 175, 55, 0.07);
+      border-left: 2px solid var(--gold);
+      padding: 0.55rem 0.75rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer-link {
+      margin-top: auto;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 4, 10, 0.92);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #0d1021;
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-card::-webkit-scrollbar { width: 6px; }
+    .modal-card::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+    .close-btn {
+      position: sticky;
+      top: 14px;
+      float: right;
+      margin: 14px 16px 0 0;
+      background: rgba(5, 6, 12, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-header-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.8rem;
+      padding: 1.8rem 2rem 1.2rem;
+      clear: both;
+    }
+
+    .modal-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-glass);
+      height: 320px;
+      background: #1d2939;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-badge { color: var(--gold); font-size: 0.82rem; letter-spacing: 0.12em; font-weight: 600; }
+    .modal-info h2 { font-family: 'Cinzel', serif; font-size: 2.2rem; margin: 0.2rem 0 0.8rem; color: #fff; }
+
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.8rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+    .stat-box span { display: block; color: var(--text-muted); font-size: 0.72rem; }
+    .stat-box strong { color: var(--gold-light); }
+
+    .info-block {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .info-block h4 {
+      color: var(--gold);
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+    }
+
+    .info-block p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .modal-details-body {
+      padding: 0 2rem 2.2rem;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .like-box { border-left: 3px solid #38bdf8; }
+    .dislike-box { border-left: 3px solid #fb7185; }
+    .green-box { border-left: 3px solid #4ade80; background: rgba(74, 222, 128, 0.05); }
+    .red-box { border-left: 3px solid #f87171; background: rgba(248, 113, 113, 0.05); }
+
+    .flag-item {
+      margin-bottom: 0.55rem;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+    .flag-item:last-child { margin-bottom: 0; }
+    .flag-tag {
+      font-weight: 700;
+      color: var(--gold-light);
+      display: inline-block;
+      margin-right: 4px;
+    }
+  
+    .top3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.7rem;
+    }
+
+    .match-card {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 0.9rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .match-card:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .match-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .match-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 1.02rem;
+    }
+
+    .match-badge {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .match-reason {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2.2rem;
+      border-top: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 820px) {
+      .modal-header-grid { grid-template-columns: 1fr; padding: 1.2rem; }
+      .modal-details-body { padding: 0 1.2rem 1.8rem; }
+      .two-col-grid, .top3-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="nebula-bg nebula-1"></div>
+  <div class="nebula-bg nebula-2"></div>
+
+  <header class="navbar">
+    <div class="logo">✦ RASHILUX</div>
+    <nav class="nav-links">
+      <button class="filter-btn active" data-element="all">Semua (12)</button>
+      <button class="filter-btn" data-element="Api">🔥 Api</button>
+      <button class="filter-btn" data-element="Tanah">🌿 Tanah</button>
+      <button class="filter-btn" data-element="Udara">💨 Udara</button>
+      <button class="filter-btn" data-element="Air">💧 Air</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="cosmic-ring">
+      <div class="cosmic-ring-inner"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="subtitle">✦ CELESTIAL ASTROLOGY ARCHIVE ✦</span>
+      <h1 class="hero-title">RASHILUX</h1>
+      <p class="hero-desc">
+        Kupas tuntas filosofi simbol, fun fact unik, green flag &amp; red flag, hingga Top 3 zodiak paling klik di pertemanan maupun percintaan.
+      </p>
+
+      <div class="finder-box">
+        <span class="finder-label">Cek Zodiak dari Tanggal Lahirmu</span>
+        <div class="finder-controls">
+          <select id="birth-day" aria-label="Tanggal"></select>
+          <select id="birth-month" aria-label="Bulan">
+            <option value="1">Januari</option>
+            <option value="2">Februari</option>
+            <option value="3">Maret</option>
+            <option value="4">April</option>
+            <option value="5">Mei</option>
+            <option value="6">Juni</option>
+            <option value="7">Juli</option>
+            <option value="8">Agustus</option>
+            <option value="9">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+          </select>
+          <button id="find-zodiac-btn" class="finder-btn">Lihat Zodiakku</button>
+        </div>
+      </div>
+
+      <button id="explore-btn" class="cta-btn">Jelajahi 12 Rasi Bintang ↓</button>
+    </div>
+  </section>
+
+  <main id="zodiac-section" class="zodiac-container">
+    <div class="section-header">
+      <h2>Dua Belas Rasi Bintang</h2>
+      <p>Klik kartu zodiak untuk membaca profil lengkap: arti simbol, green/red flag, dan Top 3 pasangan/sahabat terbaik.</p>
+      <div class="search-wrap">
+        <input type="text" id="search-zodiac" class="search-input" placeholder="Cari zodiak, sifat, atau planet (misal: Scorpio, setia, Venus)..." />
+      </div>
+    </div>
+    <div id="zodiac-grid" class="zodiac-grid"></div>
+  </main>
+
+  <div id="zodiac-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <button id="close-modal" class="close-btn">&times;</button>
+
+      <div class="modal-header-grid">
+        <div class="modal-img-wrap">
+          <img id="modal-img" src="" alt="Zodiac Illustration" />
+        </div>
+        <div class="modal-info">
+          <span id="modal-date" class="modal-badge"></span>
+          <h2 id="modal-name"></h2>
+
+          <div class="modal-stats">
+            <div class="stat-box"><span>Elemen & Kualitas</span><strong id="modal-element"></strong></div>
+            <div class="stat-box"><span>Planet Penguasa</span><strong id="modal-planet"></strong></div>
+          </div>
+
+          <div class="info-block">
+            <h4>✨ Arti Ikon & Simbol</h4>
+            <p id="modal-icon-meaning"></p>
+          </div>
+
+          <div class="info-block">
+            <h4>⚡ Fun Fact Paling Menonjol</h4>
+            <p id="modal-funfact"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-details-body">
+        <div class="info-block">
+          <h4>🧠 Sifat & Karakter Utama</h4>
+          <p id="modal-traits"></p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="info-block like-box">
+            <h4>💖 Hal yang Disukai</h4>
+            <p id="modal-likes"></p>
+          </div>
+          <div class="info-block dislike-box">
+            <h4>🚫 Hal yang Tidak Disukai</h4>
+            <p id="modal-dislikes"></p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="info-block green-box">
+            <h4>💚 Green Flag</h4>
+            <div class="flag-item"><span class="flag-tag">Pertemanan:</span> <span id="modal-gf-friend"></span></div>
+            <div class="flag-item"><span class="flag-tag">Percintaan:</span> <span id="modal-gf-love"></span></div>
+          </div>
+          <div class="info-block red-box">
+            <h4>🚩 Red Flag</h4>
+            <div class="flag-item"><span class="flag-tag">Pertemanan:</span> <span id="modal-rf-friend"></span></div>
+            <div class="flag-item"><span class="flag-tag">Percintaan:</span> <span id="modal-rf-love"></span></div>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h4>💫 Top 3 Zodiak Paling Cocok & Saling Melengkapi (Klik untuk intip profilnya)</h4>
+          <div id="modal-top3" class="top3-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 RASHILUX Astrology • Crafted with Lenis, GSAP &amp; Motion</p>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const zodiacData = [
+        {
+          name: "Aries", symbol: "♈", date: "21 Maret – 19 April", element: "Api", quality: "Cardinal", planet: "Mars",
+          image: "aries.jpg.jpeg",
+          iconMeaning: "Simbol Domba Jantan bertanduk melengkung (♈) melambangkan keberanian menembus rintangan dari depan, kekuatan pionir, serta energi awal musim semi yang penuh gairah.",
+          funFact: "Aries dikenal punya 'amarah 5 menit'—bisa meledak super cepat saat kesal, tapi 5 menit kemudian sudah lupa total dan kembali ceria seperti tidak terjadi apa-apa.",
+          traits: "Berani, spontan, percaya diri, kompetitif, jujur blak-blakan, penuh energi, dan punya jiwa pemimpin alami yang tidak takut memulai hal baru.",
+          likes: "Tantangan baru, olahraga atau aktivitas fisik, kebebasan mengambil keputusan, orang yang to-the-point, dan pujian tulus atas usahanya.",
+          dislikes: "Menunggu lama, basa-basi berbelit, dikekang atau diatur-atur, orang yang pasif-agresif, dan rutinitas membosankan.",
+          greenFlagFriend: "Selalu jadi garda terdepan membela sahabatnya dan paling semangat ngajak seru-seruan spontan.",
+          greenFlagLove: "Effort-nya terang-terangan, tidak main kode-kodean, jujur, dan selalu bikin hubungan terasa hidup.",
+          redFlagFriend: "Suka keceplosan ngomong terlalu pedas tanpa disaring dan gampang tidak sabaran kalau temannya lelet.",
+          redFlagLove: "Ego tinggi saat berdebat, impulsif mengambil keputusan, dan cepat bosan kalau kurang tantangan.",
+          top3: [
+            { name: "Leo", tag: "Api • Soulmate", reason: "Sama-sama berapi-api dan saling dukung ambisi; Leo memberi kehangatan sementara Aries membawa aksi nyata." },
+            { name: "Sagitarius", tag: "Api • Partner Petualang", reason: "Kombinasi anti-bosan yang selalu kompak mencari pengalaman baru tanpa saling mengekang kebebasan." },
+            { name: "Gemini", tag: "Udara • Saling Melengkapi", reason: "Ide-ide liar Gemini langsung dieksekusi oleh keberanian Aries, bikin obrolan dan rencana selalu nyambung." }
+          ]
+        },
+        {
+          name: "Taurus", symbol: "♉", date: "20 April – 20 Mei", element: "Tanah", quality: "Fixed", planet: "Venus",
+          image: "taurus.jpg.jpeg",
+          iconMeaning: "Simbol Kepala Banteng (♉) melambangkan keteguhan hati, kekuatan fisik yang tenang, kesuburan bumi, dan ketekunan yang tidak mudah digoyahkan.",
+          funFact: "Taurus punya indera perasa dan estetika terkuat di antara zodiak lain—mereka paling bisa mengingat kenangan lewat aroma parfum, tekstur kain, atau rasa makanan enak.",
+          traits: "Stabil, setia, sabar, pekerja keras, realistis, lembut hati, serta sangat menghargai kenyamanan dan keindahan.",
+          likes: "Makanan enak, playlist musik menenangkan, kestabilan finansial, pelukan hangat, barang berkualitas tinggi, dan waktu santai di rumah.",
+          dislikes: "Perubahan mendadak tanpa pemberitahuan, orang yang ingkar janji, suasana berisik/kacau, dan dipaksa terburu-buru.",
+          greenFlagFriend: "Pendengar paling sabar, tempat curhat paling aman, dan selalu ada di saat teman-temannya butuh sandaran.",
+          greenFlagLove: "Sangat setia, konsisten lewat tindakan nyata, royal memanjakan pasangan, dan memberi rasa aman jangka panjang.",
+          redFlagFriend: "Keras kepala luar biasa kalau sudah punya pendapat sendiri dan agak posesif sama lingkaran sahabatnya.",
+          redFlagLove: "Susah diajak kompromi saat bertengkar, memendam kesal terlalu lama, dan terlalu protektif.",
+          top3: [
+            { name: "Virgo", tag: "Tanah • Harmoni", reason: "Sama-sama menghargai ketenangan, kejelasan, dan kesetiaan; Virgo merapikan detail hidup Taurus." },
+            { name: "Capricorn", tag: "Tanah • Power Couple", reason: "Visi masa depan yang sejalan—sama-sama pekerja keras yang membangun stabilitas dan kesuksesan bersama." },
+            { name: "Cancer", tag: "Air • Saling Melengkapi", reason: "Kelembutan Cancer menyentuh sisi romantis Taurus, sementara keteguhan Taurus menjadi rumah aman bagi Cancer." }
+          ]
+        },
+        {
+          name: "Gemini", symbol: "♊", date: "21 Mei – 20 Juni", element: "Udara", quality: "Mutable", planet: "Merkurius",
+          image: "gemini.jpg.jpeg",
+          iconMeaning: "Simbol Si Kembar Castor dan Pollux (♊) mencerminkan dualitas pikiran, komunikasi dua arah, rasa ingin tahu tak terbatas, dan kelincahan beradaptasi.",
+          funFact: "Gemini adalah 'ensiklopedia berjalan' di tongkrongan—mereka bisa tahu sedikit tentang hampir semua topik random, dari teori konspirasi sampai gosip terbaru.",
+          traits: "Cerdas, komunikatif, humoris, cepat belajar, fleksibel, ekspresif, dan punya pesona sosial yang menghidupkan suasana.",
+          likes: "Deep talk maupun obrolan receh, buku atau podcast menarik, mencoba tempat baru, bertukar ide kreatif, dan kebebasan berekspresi.",
+          dislikes: "Kesepian dalam keheningan yang canggung, aturan kaku, orang yang tidak punya selera humor, dan pembahasan yang berulang-ulang.",
+          greenFlagFriend: "Nggak pernah kehabisan topik obrolan, jago mencairkan suasana canggung, dan selalu open-minded.",
+          greenFlagLove: "Menjadikan pasangan sekaligus sahabat terbaik, penuh kejutan ide kencan seru, dan komunikatif.",
+          redFlagFriend: "Kadang susah dipegang janjinya karena gampang terdistraksi rencana lain dan mood-nya cepat berubah.",
+          redFlagLove: "Overthinking berlebihan, gampang bosan kalau komunikasi monoton, dan terkesan plin-plan saat mengambil keputusan besar.",
+          top3: [
+            { name: "Libra", tag: "Udara • Soulmate", reason: "Frekuensi intelektual dan selera estetika mereka nyambung instan; diskusi berjam-jam pun tidak pernah terasa cukup." },
+            { name: "Aquarius", tag: "Udara • Best Partner", reason: "Sama-sama visioner dan menghargai ruang pribadi; Aquarius menenangkan pikiran Gemini yang bercabang." },
+            { name: "Aries", tag: "Api • Saling Melengkapi", reason: "Energi berani Aries memberi arah nyata pada segudang ide kreatif yang muncul di kepala Gemini." }
+          ]
+        },
+        {
+          name: "Cancer", symbol: "♋", date: "21 Juni – 22 Juli", element: "Air", quality: "Cardinal", planet: "Bulan",
+          image: "cancer.jpg.jpeg",
+          iconMeaning: "Simbol Capit Kepiting (♋) melambangkan cangkang pelindung yang kuat di luar namun berhati sangat lembut di dalam, serta siklus emosi layaknya pasang surut Bulan.",
+          funFact: "Ingatan emosional Cancer nyaris mustahil dilupakan—mereka bisa ingat detail kecil ucapanmu 3 tahun lalu beserta suasana hati saat itu.",
+          traits: "Intuitif, penyayang, empatik, protektif, setia, imajinatif, dan punya naluri merawat orang-orang di sekitarnya.",
+          likes: "Quality time bersama keluarga/orang terdekat, nostalgia kenangan manis, memasak atau makan nyaman, dan kejujuran emosional.",
+          dislikes: "Kritik kasar di depan umum, orang yang tidak peka perasaan orang lain, pengkhianatan kepercayaan, dan konflik terbuka yang keras.",
+          greenFlagFriend: "Selalu ingat ulang tahun dan hal-hal kecil tentang temannya, serta tulus merawat saat temannya sakit atau sedih.",
+          greenFlagLove: "Sangat perhatian, setia sampai akhir, menciptakan kehangatan 'rumah' dalam hubungan, dan peka tanpa perlu diminta.",
+          redFlagFriend: "Gampang tersinggung oleh candaan kecil dan cenderung menarik diri ke dalam 'cangkang' saat ngambek.",
+          redFlagLove: "Mood swing mengikuti suasana hati, terlalu bergantung secara emosional, dan susah move on dari luka masa lalu.",
+          top3: [
+            { name: "Scorpio", tag: "Air • Deep Soulmate", reason: "Sama-sama intens dan setia; keduanya mengerti bahasa emosi tanpa perlu banyak kata-kata." },
+            { name: "Pisces", tag: "Air • Harmoni Batin", reason: "Empati tinggi dan sisi romantis mereka menciptakan hubungan yang penuh kelembutan dan imajinasi." },
+            { name: "Taurus", tag: "Tanah • Saling Melengkapi", reason: "Ketenangan dan konsistensi Taurus meredakan kecemasan Cancer, sementara Cancer memberi kasih sayang melimpah." }
+          ]
+        },
+        {
+          name: "Leo", symbol: "♌", date: "23 Juli – 22 Agustus", element: "Api", quality: "Fixed", planet: "Matahari",
+          image: "leo.jpg.jpeg",
+          iconMeaning: "Simbol Singa dengan surai megah (♌) melambangkan keberanian bangsawan, karisma pusat tata surya (Matahari), dan kemurahan hati yang melindungi.",
+          funFact: "Meski terlihat super percaya diri di panggung atau keramaian, Leo diam-diam sangat sensitif terhadap penolakan dan diam-diam butuh validasi dari orang tersayangnya.",
+          traits: "Karismatik, murah hati, percaya diri, kreatif, hangat, protektif, dan punya aura alami yang menarik perhatian.",
+          likes: "Apresiasi tulus, suasana meriah, fashion atau karya seni yang ekspresif, loyalitas tanpa syarat, dan menjadi inspirasi bagi orang lain.",
+          dislikes: "Diabaikan atau diremehkan, orang yang pelit atau licik, drama di belakang layar, dan dikontrol secara berlebihan.",
+          greenFlagFriend: "Paling royal traktir atau bantu teman, selalu jadi cheerleader nomor satu buat kesuksesan sahabatnya.",
+          greenFlagLove: "Bangga memamerkan pasangannya ke dunia, super romantis, protektif, dan setia menjaga komitmen.",
+          redFlagFriend: "Kadang terlalu mendominasi percakapan dan ingin selalu jadi pusat perhatian di grup.",
+          redFlagLove: "Gengsi tinggi untuk minta maaf duluan dan butuh perhatian ekstra saat sedang insecure.",
+          top3: [
+            { name: "Aries", tag: "Api • Dynamic Duo", reason: "Sama-sama pemberani dan penuh semangat hidup; keduanya saling memotivasi untuk mencapai puncak terbaik." },
+            { name: "Sagitarius", tag: "Api • Soulmate", reason: "Optimisme Sagitarius berpadu sempurna dengan kehangatan Leo, menciptakan tawa dan petualangan tanpa henti." },
+            { name: "Libra", tag: "Udara • Saling Melengkapi", reason: "Libra tahu cara memuji dan menghargai pesona Leo dengan elegan, sementara Leo memberi perlindungan bagi Libra." }
+          ]
+        },
+        {
+          name: "Virgo", symbol: "♍", date: "23 Agustus – 22 September", element: "Tanah", quality: "Mutable", planet: "Merkurius",
+          image: "virgo.jpg.jpeg",
+          iconMeaning: "Simbol Gadis Pembawa Gandum (♍) melambangkan kemurnian niat, kebijaksanaan memisahkan mana yang bermanfaat dan tidak, serta dedikasi pada pelayanan.",
+          funFact: "Cara Virgo menunjukkan rasa sayang sering kali bukan lewat kata manis, melainkan lewat tindakan memperbaiki masalahmu—dari merapikan jadwal sampai mencarikan solusi tercepat.",
+          traits: "Analitis, teliti, praktis, pekerja keras, rendah hati, cerdas, dan punya standar kualitas yang tinggi dalam segala hal.",
+          likes: "Kerapian dan keteraturan, rencana yang jelas, percakapan bermakna, kebersihan, dan merasa berguna bagi orang lain.",
+          dislikes: "Kecerobohan, orang yang malas atau tidak bertanggung jawab, keterlambatan tanpa kabar, dan kekacauan mendadak.",
+          greenFlagFriend: "Selalu bisa diandalkan saat keadaan darurat dan memberi saran paling logis sekaligus solutif.",
+          greenFlagLove: "Act of service juara satu, ingat semua detail kebutuhan pasangan, dan sangat tulus membangun hubungan sehat.",
+          redFlagFriend: "Terlalu kritis mengomentari detail kecil dan gampang stres sendiri kalau rencana tidak sesuai ekspektasi.",
+          redFlagLove: "Overthinking terhadap kesalahan kecil dan terkadang terlalu perfeksionis menilai pasangan.",
+          top3: [
+            { name: "Taurus", tag: "Tanah • Soulmate", reason: "Sama-sama membumi dan praktis; Taurus membantu Virgo lebih santai menikmati hidup tanpa cemas berlebihan." },
+            { name: "Capricorn", tag: "Tanah • Tim Solid", reason: "Etos kerja dan kedisiplinan mereka sejalan; bersama-sama mereka bisa mewujudkan target besar apa pun." },
+            { name: "Scorpio", tag: "Air • Saling Melengkapi", reason: "Ketajaman analisis Virgo klik dengan intuisi dalam Scorpio, menciptakan kepercayaan dan kesetiaan luar biasa." }
+          ]
+        },
+        {
+          name: "Libra", symbol: "♎", date: "23 September – 22 Oktober", element: "Udara", quality: "Cardinal", planet: "Venus",
+          image: "libra.jpg.jpeg",
+          iconMeaning: "Simbol Timbangan Emas (♎) melambangkan keadilan, keseimbangan antara logika dan perasaan, harmoni sosial, serta estetika seni.",
+          funFact: "Libra terkenal paling lama memilih menu makanan atau outfit bukan karena tidak tahu mau apa, tapi karena otaknya otomatis menimbang 10 sudut pandang sekaligus.",
+          traits: "Diplomatis, adil, ramah, estetis, kooperatif, menawan, dan pandai melihat suatu masalah dari berbagai sisi.",
+          likes: "Keindahan visual, musik, kencan romantis, keadilan, kedamaian tanpa pertengkaran, dan partner diskusi yang cerdas.",
+          dislikes: "Ketidakadilan, teriakan atau konflik kasar, dipaksa memilih secara terburu-buru, dan sikap egois.",
+          greenFlagFriend: "Penengah paling bijak saat grup berselisih, adil memperlakukan semua orang, dan selalu enak diajak ngobrol.",
+          greenFlagLove: "Romantis klasik, selalu memprioritaskan keharmonisan berdua, sopan, dan pandai membuat pasangan merasa istimewa.",
+          redFlagFriend: "Sering susah bilang 'tidak' demi menyenangkan semua orang (people pleaser) dan lama mengambil keputusan.",
+          redFlagLove: "Menghindari konfrontasi masalah sampai menumpuk dan kadang terlihat terlalu ramah ke semua orang.",
+          top3: [
+            { name: "Gemini", tag: "Udara • Soulmate", reason: "Komunikasi mengalir alami tanpa hambatan; sama-sama mencintai seni, humor, dan kebebasan berpikir." },
+            { name: "Aquarius", tag: "Udara • Harmoni", reason: "Visi sosial dan rasa saling menghargai ruang pribadi bikin hubungan mereka terasa ringan namun bermakna." },
+            { name: "Leo", tag: "Api • Saling Melengkapi", reason: "Ketegasan Leo membantu Libra mengambil keputusan, sementara pesona lembut Libra menyeimbangkan ego Leo." }
+          ]
+        },
+        {
+          name: "Scorpio", symbol: "♏", date: "23 Oktober – 21 November", element: "Air", quality: "Fixed", planet: "Pluto & Mars",
+          image: "scorpio.jpg.jpeg",
+          iconMeaning: "Simbol Kalajengking dengan ekor menyengat (♏) melambangkan kekuatan pertahanan diri, misteri kedalaman jiwa, dan kemampuan terlahir kembali (transformasi).",
+          funFact: "Scorpio punya 'radar detektor kebohongan' alami—kalau kamu menyembunyikan sesuatu, mereka biasanya sudah tahu duluan sebelum kamu mengaku.",
+          traits: "Intens, fokus, misterius, setia, berani, intuitif, dan punya tekad baja yang pantang menyerah.",
+          likes: "Kejujuran total, pembicaraan mendalam soal rahasia hidup, loyalitas sejati, privasi, dan tantangan mental.",
+          dislikes: "Kebohongan sekecil apa pun, pengkhianatan, orang yang bermuka dua, dan privasinya dilanggar tanpa izin.",
+          greenFlagFriend: "Menjaga rahasia sahabat sampai mati dan bakal membela habis-habisan saat temannya disakiti.",
+          greenFlagLove: "Cintanya totalitas tanpa setengah-setengah, sangat setia, protektif, dan memahami sisi terdalam pasangan.",
+          redFlagFriend: "Susah percaya orang baru dan menyimpan dendam cukup lama jika dikhianati.",
+          redFlagLove: "Cemburuan intens, posesif, dan cenderung menguji kesetiaan pasangan secara diam-diam.",
+          top3: [
+            { name: "Cancer", tag: "Air • Soulmate", reason: "Kedalaman rasa dan kebutuhan akan kesetiaan yang sama menciptakan ikatan emosional yang tak tergoyahkan." },
+            { name: "Pisces", tag: "Air • Koneksi Batin", reason: "Intuisi keduanya menyatu; Scorpio melindungi kelembutan Pisces sementara Pisces menenangkan intensitas Scorpio." },
+            { name: "Virgo", tag: "Tanah • Saling Melengkapi", reason: "Kejujuran dan ketelitian Virgo memberi rasa aman bagi Scorpio untuk membuka diri sepenuhnya." }
+          ]
+        },
+        {
+          name: "Sagitarius", symbol: "♐", date: "22 November – 21 Desember", element: "Api", quality: "Mutable", planet: "Jupiter",
+          image: "sagittarius.jpg.jpeg",
+          iconMeaning: "Simbol Panah Centaur yang membidik ke langit (♐) melambangkan pencarian kebenaran filosofis, kebebasan menjelajah dunia, dan optimisme tanpa batas.",
+          funFact: "Sagitarius sering dianggap zodiak paling beruntung karena dinaungi Jupiter—bahkan saat tersesat di tempat baru, mereka justru menemukan pengalaman terbaik.",
+          traits: "Optimis, jujur apa adanya, petualang, humoris, filosofis, independen, dan berwawasan luas.",
+          likes: "Traveling, belajar budaya atau ilmu baru, kebebasan bergerak, diskusi filosofis, dan tertawa lepas bersama teman.",
+          dislikes: "Dikekang atau dicurigai terus-menerus, kepalsuan, rutinitas monoton, dan orang yang pesimis.",
+          greenFlagFriend: "Selalu membawa energi positif saat temannya terpuruk dan mengajak melihat masalah dari sudut pandang luas.",
+          greenFlagLove: "Jujur tanpa drama, seru diajak bertualang ke mana saja, dan memberi kebebasan penuh bagi pasangan untuk berkembang.",
+          redFlagFriend: "Kejujurannya kadang terlalu ceplas-ceplos tanpa filter dan gampang menghilang saat lagi asyik menjelajah.",
+          redFlagLove: "Takut komitmen yang terasa membatasi kebebasan dan kurang sabar menghadapi drama emosional.",
+          top3: [
+            { name: "Aries", tag: "Api • Partner Seru", reason: "Sama-sama spontan, berani, dan anti-drama; setiap hari bersama terasa seperti petualangan baru." },
+            { name: "Leo", tag: "Api • Soulmate", reason: "Energi besar dan optimisme mereka saling menguatkan, menciptakan pasangan atau sahabat yang penuh karisma." },
+            { name: "Aquarius", tag: "Udara • Saling Melengkapi", reason: "Sama-sama mencintai kebebasan dan ide-ide unik; keduanya saling menghargai tanpa pernah merasa terkekang." }
+          ]
+        },
+        {
+          name: "Capricorn", symbol: "♑", date: "22 Desember – 19 Januari", element: "Tanah", quality: "Cardinal", planet: "Saturnus",
+          image: "capricorn.jpg.jpeg",
+          iconMeaning: "Simbol Kambing Gunung Berekor Ikan (♑) melambangkan ketangguhan mendaki puncak tertinggi sekaligus kebijaksanaan menyelami lautan emosi.",
+          funFact: "Capricorn punya efek 'Benjamin Button'—saat muda mereka terlihat paling dewasa dan serius, tapi semakin bertambah usia mereka justru makin santai dan humoris.",
+          traits: "Disiplin, ambisius, bertanggung jawab, sabar, realistis, strategis, dan punya integritas tinggi.",
+          likes: "Pencapaian nyata, rencana jangka panjang, kerja keras yang dihargai, tradisi bermakna, dan kualitas yang tahan lama.",
+          dislikes: "Kemalasan, orang yang tidak menepati kata-kata, pemborosan tanpa tujuan, dan drama tidak penting.",
+          greenFlagFriend: "Paling dewasa, realistis, dan siap turun tangan membantu menyusun strategi saat temannya sedang kacau.",
+          greenFlagLove: "Serius membangun masa depan bersama, setia, pekerja keras demi orang tersayang, dan dapat diandalkan.",
+          redFlagFriend: "Terlalu workaholic sampai susah diajak kumpul dan terkadang terlihat kaku atau terlalu serius.",
+          redFlagLove: "Susah mengekspresikan perasaan secara verbal karena lebih fokus bekerja dan memendam beban sendiri.",
+          top3: [
+            { name: "Taurus", tag: "Tanah • Soulmate", reason: "Sama-sama menghargai kesetiaan, kerja keras, dan kenyamanan hidup; pasangan paling stabil dan tahan uji." },
+            { name: "Virgo", tag: "Tanah • Tim Impian", reason: "Kombinasi strategi Capricorn dan ketelitian Virgo membuat segala rencana berjalan mulus dan terukur." },
+            { name: "Pisces", tag: "Air • Saling Melengkapi", reason: "Imajinasi lembut Pisces melunakkan sisi kaku Capricorn, sementara Capricorn mewujudkan mimpi Pisces menjadi nyata." }
+          ]
+        },
+        {
+          name: "Aquarius", symbol: "♒", date: "20 Januari – 18 Februari", element: "Udara", quality: "Fixed", planet: "Uranus & Saturnus",
+          image: "aquarius.jpg.jpeg",
+          iconMeaning: "Simbol Gelombang Air Pengetahuan (♒) melambangkan aliran ide-ide futuristik, kebebasan berpikir, dan kepedulian terhadap kemanusiaan.",
+          funFact: "Meski simbolnya pembawa air, Aquarius adalah elemen Udara—otaknya bekerja 10 langkah lebih maju ke masa depan sehingga selera musik dan idenya sering beda sendiri.",
+          traits: "Inovatif, independen, visioner, humanis, orisinal, objektif, dan tidak suka ikut-ikutan arus utama.",
+          likes: "Obrolan soal masa depan atau teknologi, kebebasan menjadi diri sendiri, komunitas positif, dan hal-hal unik.",
+          dislikes: "Ikut-ikutan tren tanpa alasan, sikap posesif, ketidakadilan sosial, dan dipaksa mengikuti aturan kuno.",
+          greenFlagFriend: "Menerima keunikan teman apa adanya tanpa menghakimi dan selalu punya sudut pandang segar.",
+          greenFlagLove: "Menghargai kemandirian pasangan sepenuhnya, setia secara prinsip, dan membangun hubungan berbasis persahabatan sejati.",
+          redFlagFriend: "Sering mendadak 'hilang' untuk me-time tanpa kabar dan terkesan dingin saat orang lain butuh respons emosional.",
+          redFlagLove: "Susah menebak isi hatinya karena lebih sering memakai logika daripada menunjukkan sisi romantis.",
+          top3: [
+            { name: "Gemini", tag: "Udara • Soulmate", reason: "Obrolan cerdas dan ide-ide liar mereka tidak pernah habis; sama-sama menghargai ruang bebas." },
+            { name: "Libra", tag: "Udara • Harmoni", reason: "Sama-sama peduli pada keadilan dan koneksi intelektual, menciptakan hubungan yang seimbang dan elegan." },
+            { name: "Sagitarius", tag: "Api • Saling Melengkapi", reason: "Semangat petualang Sagitarius menyatu sempurna dengan jiwa bebas dan visioner milik Aquarius." }
+          ]
+        },
+        {
+          name: "Pisces", symbol: "♓", date: "19 Februari – 20 Maret", element: "Air", quality: "Mutable", planet: "Neptunus",
+          image: "pisces.jpg.jpeg",
+          iconMeaning: "Simbol Dua Ikan yang berenang berlawanan arah namun terikat satu benang (♓) melambangkan tarik-menarik antara dunia realitas dan alam imajinasi spiritual.",
+          funFact: "Pisces adalah 'spons emosional'—mereka bisa ikut merasakan sedih atau senang orang di sebelahnya bahkan sebelum orang itu bercerita.",
+          traits: "Empatik, imajinatif, artistik, pemaaf, lembut, intuitif, dan punya jiwa romantis yang mendalam.",
+          likes: "Musik, seni, film menyentuh hati, suasana tenang dekat air, mimpi besar, dan koneksi batin yang tulus.",
+          dislikes: "Kekasaran, kenyataan yang terlalu dingin tanpa empati, dikritik dengan nada keras, dan suasana penuh tekanan.",
+          greenFlagFriend: "Pendengar paling tulus tanpa menghakimi, pemaaf, dan selalu hadir dengan kehangatan saat sahabat terluka.",
+          greenFlagLove: "Romantis bak cerita film, penuh kasih sayang tanpa syarat, peka, dan rela berkorban demi kebahagiaan pasangan.",
+          redFlagFriend: "Sering lari dari masalah dengan menghilang (ghosting) saat kewalahan dan gampang terbawa suasana hati.",
+          redFlagLove: "Terlalu mengidealkan pasangan di awal sehingga mudah kecewa saat melihat realitas.",
+          top3: [
+            { name: "Cancer", tag: "Air • Soulmate", reason: "Sama-sama lembut, penuh empati, dan saling memahami perasaan terdalam tanpa perlu banyak penjelasan." },
+            { name: "Scorpio", tag: "Air • Ikatan Batin", reason: "Kekuatan pelindung Scorpio menjaga hati Pisces tetap aman, sementara kelembutan Pisces meluluhkan Scorpio." },
+            { name: "Capricorn", tag: "Tanah • Saling Melengkapi", reason: "Capricorn memberi pijakan realistis dan rasa aman, sementara Pisces membawa warna seni dan kelembutan." }
+          ]
+        }
+      ];
+
+      const daySelect = document.getElementById("birth-day");
+      for (let d = 1; d <= 31; d++) {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        daySelect.appendChild(opt);
+      }
+
+      function getZodiacByDate(day, month) {
+        if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "Aries";
+        if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "Taurus";
+        if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "Gemini";
+        if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "Cancer";
+        if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "Leo";
+        if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "Virgo";
+        if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "Libra";
+        if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "Scorpio";
+        if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "Sagitarius";
+        if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return "Capricorn";
+        if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "Aquarius";
+        return "Pisces";
+      }
+
+      document.getElementById("find-zodiac-btn").addEventListener("click", () => {
+        const day = parseInt(document.getElementById("birth-day").value, 10);
+        const month = parseInt(document.getElementById("birth-month").value, 10);
+        const foundName = getZodiacByDate(day, month);
+        const foundObj = zodiacData.find((z) => z.name === foundName);
+        if (foundObj) openModal(foundObj);
+      });
+
+      let lenis = null;
+      if (typeof Lenis !== "undefined") {
+        lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+        if (typeof gsap !== "undefined") {
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+      }
+
+      function scrollToZodiac() {
+        const target = document.getElementById("zodiac-section");
+        if (!target) return;
+        if (lenis) lenis.scrollTo(target, { offset: -65 });
+        else target.scrollIntoView({ behavior: "smooth" });
+      }
+
+      document.getElementById("explore-btn").addEventListener("click", scrollToZodiac);
+
+      const grid = document.getElementById("zodiac-grid");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const searchInput = document.getElementById("search-zodiac");
+      let currentFilter = "all";
+
+      function renderCards() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        grid.innerHTML = "";
+
+        const filtered = zodiacData.filter((z) => {
+          const matchEl = currentFilter === "all" || z.element.toLowerCase() === currentFilter.toLowerCase();
+          const matchSearch =
+            z.name.toLowerCase().includes(keyword) ||
+            z.traits.toLowerCase().includes(keyword) ||
+            z.funFact.toLowerCase().includes(keyword) ||
+            z.planet.toLowerCase().includes(keyword);
+          return matchEl && matchSearch;
+        });
+
+        filtered.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "zodiac-card";
+          card.innerHTML = `
+            <div class="card-image-box">
+              <img src="${item.image}" alt="${item.name}" />
+              <span class="element-pill el-${item.element}">${item.element}</span>
+              <span class="card-symbol">${item.symbol}</span>
+            </div>
+            <div class="card-content">
+              <span class="card-date">${item.date}</span>
+              <h3 class="card-title">${item.name}</h3>
+              <div class="card-element">Planet ${item.planet} • ${item.quality}</div>
+              <div class="card-funfact-mini"><strong>Fun Fact:</strong> ${item.funFact}</div>
+              <div class="card-footer-link">Lihat Green/Red Flag & Top 3 Match →</div>
+            </div>
+          `;
+
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
+          });
+
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0px)";
+            if (window.Motion && window.Motion.animate) {
+              window.Motion.animate(card, { borderColor: "rgba(212, 175, 55, 0.28)" }, { duration: 0.25 });
+            }
+          });
+
+          card.addEventListener("mouseenter", () => {
+            if (window.Motion && window.Motion.animate) {
+              window.Motion.animate(card, { borderColor: "rgba(212, 175, 55, 0.95)" }, { duration: 0.25 });
+            }
+          });
+
+          card.addEventListener("click", () => openModal(item));
+          grid.appendChild(card);
+        });
+
+        if (typeof gsap !== "undefined") {
+          gsap.fromTo(".zodiac-card", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.05 });
+        }
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.element;
+          renderCards();
+          scrollToZodiac();
+        });
+      });
+
+      searchInput.addEventListener("input", renderCards);
+
+      if (typeof gsap !== "undefined") {
+        gsap.to(".cosmic-ring", { rotation: 360, duration: 90, repeat: -1, ease: "none" });
+        gsap.from(".hero-title", { opacity: 0, y: 35, duration: 0.9, ease: "power3.out" });
+        gsap.from(".finder-box", { opacity: 0, y: 25, duration: 0.8, delay: 0.25 });
+      }
+
+      renderCards();
+
+      const modal = document.getElementById("zodiac-modal");
+      const modalCard = document.querySelector(".modal-card");
+
+      function openModal(item) {
+        document.getElementById("modal-img").src = item.image;
+        document.getElementById("modal-date").textContent = item.date;
+        document.getElementById("modal-name").textContent = `${item.symbol} ${item.name}`;
+        document.getElementById("modal-element").textContent = `${item.element} (${item.quality})`;
+        document.getElementById("modal-planet").textContent = item.planet;
+        document.getElementById("modal-icon-meaning").textContent = item.iconMeaning;
+        document.getElementById("modal-funfact").textContent = item.funFact;
+        document.getElementById("modal-traits").textContent = item.traits;
+        document.getElementById("modal-likes").textContent = item.likes;
+        document.getElementById("modal-dislikes").textContent = item.dislikes;
+        document.getElementById("modal-gf-friend").textContent = item.greenFlagFriend;
+        document.getElementById("modal-gf-love").textContent = item.greenFlagLove;
+        document.getElementById("modal-rf-friend").textContent = item.redFlagFriend;
+        document.getElementById("modal-rf-love").textContent = item.redFlagLove;
+
+        const top3Container = document.getElementById("modal-top3");
+        top3Container.innerHTML = "";
+        item.top3.forEach((match, idx) => {
+          const targetZodiac = zodiacData.find((z) => z.name === match.name);
+          const mCard = document.createElement("div");
+          mCard.className = "match-card";
+          mCard.innerHTML = `
+            <div class="match-header">
+              <span class="match-name">#${idx + 1} ${targetZodiac ? targetZodiac.symbol : ""} ${match.name}</span>
+              <span class="match-badge">${match.tag}</span>
+            </div>
+            <p class="match-reason">${match.reason}</p>
+          `;
+          if (targetZodiac) {
+            mCard.addEventListener("click", () => {
+              modalCard.scrollTo({ top: 0, behavior: "smooth" });
+              openModal(targetZodiac);
+            });
+          }
+          top3Container.appendChild(mCard);
+        });
+
+        modal.classList.add("open");
+        modalCard.scrollTop = 0;
+        if (lenis) lenis.stop();
+        if (window.Motion && window.Motion.animate) {
+          window.Motion.animate(modalCard, { opacity: [0, 1], scale: [0.92, 1] }, { duration: 0.3 });
+        }
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        if (lenis) lenis.start();
+      }
+
+      document.getElementById("close-modal").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+      function initStars() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: 130 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.5,
+          alpha: Math.random(),
+          speed: (Math.random() - 0.5) * 0.02
+        }));
+      }
+      function drawStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach((s) => {
+          s.alpha += s.speed;
+          if (s.alpha <= 0.1 || s.alpha >= 0.95) s.speed *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(247, 231, 180, ${s.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(drawStars);
+      }
+      window.addEventListener("resize", initStars);
+      initStars();
+      drawStars();
+    });
+  </script>
+</body>
+</html>
